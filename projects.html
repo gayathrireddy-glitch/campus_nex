@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects — Campus Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="app-layout">
+  <aside class="sidebar glass" id="sidebar-mount"></aside>
+  <div class="main-col">
+    <div class="topbar glass" id="topbar-mount"></div>
+
+    <div class="app-view">
+      <div class="view-head"><div><h2>Project Marketplace</h2><p>Find teammates, post a project, or join one that's hiring.</p></div><button class="btn btn-primary btn-sm" id="post-project-btn">+ Post a Project</button></div>
+      <div class="subtabs">
+        <button class="subtab active" data-tab="all">All Projects</button>
+        <button class="subtab" data-tab="mine">My Projects</button>
+        <button class="subtab" data-tab="applied">Applied</button>
+        <button class="subtab" data-tab="timeline">Timeline</button>
+      </div>
+      <div class="grid grid-3" id="projects-grid"></div>
+      <div class="panel glass" style="margin-top:28px;" id="timeline-panel">
+        <div class="panel-head"><h3>Project timeline — AI Study Buddy App</h3></div>
+        <div class="timeline">
+          <div class="timeline-item"><b>Ideation & team formed</b><span>Jun 2 — completed</span></div>
+          <div class="timeline-item"><b>Prototype design</b><span>Jun 18 — completed</span></div>
+          <div class="timeline-item"><b>Backend + AI integration</b><span>In progress</span></div>
+          <div class="timeline-item"><b>Beta testing with 50 students</b><span>Upcoming — Aug 1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/pages.js"></script>
+<script>
+  requireAuth();
+  initTheme();
+  mountLayout('projects');
+  renderProjectsPage();
+
+  document.querySelectorAll('.subtab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.subtab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      showToast('Showing: ' + tab.textContent);
+    });
+  });
+
+  document.getElementById('post-project-btn').addEventListener('click', () => {
+    const title = prompt('Project title:');
+    if(title) showToast('"' + title + '" posted to the marketplace!');
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log in — Campus Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<a class="btn btn-ghost btn-sm auth-back" href="index.html">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+  Back home
+</a>
+<button class="theme-toggle auth-back" style="left:auto; right:24px;" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+
+<div id="auth-page">
+  <div class="auth-box glass">
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to continue building your future. <br/><span style="color:var(--text-faint)">Demo account: demo@campusnexus.ai / demo1234</span></p>
+    <div class="form-alert error" id="login-alert"></div>
+    <form id="login-form" novalidate>
+      <div class="field" id="field-login-email">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@university.edu" required/>
+        <div class="field-error">Please enter a valid email address.</div>
+      </div>
+      <div class="field" id="field-login-password">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" required/>
+        <div class="field-error">Please enter your password.</div>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit" id="login-submit">Log in</button>
+    </form>
+    <div class="auth-divider">or</div>
+    <button class="btn btn-ghost btn-block btn-sm" id="demo-login-btn">Use demo account</button>
+    <div class="auth-switch">New here? <a href="signup.html"><b>Create an account</b></a></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script>
+  initTheme();
+  ensureDemoAccount();
+  redirectIfAuthed();
+
+  const form = document.getElementById('login-form');
+  const alertBox = document.getElementById('login-alert');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alertBox.classList.remove('show');
+    document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    let valid = true;
+    if(!isValidEmail(email)){ document.getElementById('field-login-email').classList.add('invalid'); valid = false; }
+    if(!password){ document.getElementById('field-login-password').classList.add('invalid'); valid = false; }
+    if(!valid) return;
+
+    const submitBtn = document.getElementById('login-submit');
+    submitBtn.disabled = true; submitBtn.textContent = 'Logging in...';
+
+    setTimeout(() => {
+      const result = loginUser(email, password);
+      if(result.ok){
+        window.location.href = 'dashboard.html';
+      } else {
+        alertBox.textContent = result.message;
+        alertBox.classList.add('show', 'error');
+        submitBtn.disabled = false; submitBtn.textContent = 'Log in';
+      }
+    }, 500);
+  });
+
+  document.getElementById('demo-login-btn').addEventListener('click', () => {
+    document.getElementById('login-email').value = 'demo@campusnexus.ai';
+    document.getElementById('login-password').value = 'demo1234';
+    form.requestSubmit();
+  });
+</script>
+</body>
+</html>

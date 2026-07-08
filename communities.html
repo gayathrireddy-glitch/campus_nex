@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Communities — Campus Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="app-layout">
+  <aside class="sidebar glass" id="sidebar-mount"></aside>
+  <div class="main-col">
+    <div class="topbar glass" id="topbar-mount"></div>
+
+    <div class="app-view">
+      <div class="view-head"><div><h2>Communities</h2><p>Hackathons, research groups, mentorship & skill exchange.</p></div></div>
+      <div class="subtabs">
+        <button class="subtab active" data-tab="communities">Communities</button>
+        <button class="subtab" data-tab="hackathons">Hackathons</button>
+        <button class="subtab" data-tab="mentorship">Mentorship</button>
+        <button class="subtab" data-tab="skill">Skill Exchange</button>
+        <button class="subtab" data-tab="forums">Forums</button>
+      </div>
+      <div class="grid grid-3" id="communities-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/pages.js"></script>
+<script>
+  requireAuth();
+  initTheme();
+  mountLayout('communities');
+  renderCommunitiesPage();
+
+  document.querySelectorAll('.subtab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.subtab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

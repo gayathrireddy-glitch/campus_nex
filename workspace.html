@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Workspace — Campus Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="app-layout">
+  <aside class="sidebar glass" id="sidebar-mount"></aside>
+  <div class="main-col">
+    <div class="topbar glass" id="topbar-mount"></div>
+
+    <div class="app-view">
+      <div class="view-head"><div><h2>AI Workspace</h2><p>Paste your notes or upload a file — summarize, translate, quiz, and more, generated live from your own text.</p></div></div>
+      <div class="workspace-layout">
+        <div>
+          <div class="upload-zone glass" id="upload-zone" style="margin-bottom:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            <p><b style="color:var(--text)">Drop a .txt or .pdf file</b> or click to upload</p>
+            <input type="file" id="file-input" accept=".txt,.md,.pdf" style="display:none" />
+          </div>
+          <div class="panel glass" style="margin-bottom:16px;">
+            <div class="panel-head"><h3>Or paste text</h3></div>
+            <textarea id="paste-text" placeholder="Paste your notes here..." rows="4" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--panel-border); background:var(--panel-strong); color:var(--text); font-size:13px; font-family:inherit; resize:vertical;"></textarea>
+            <button class="btn btn-ghost btn-sm btn-block" style="margin-top:10px;" id="load-paste-btn">Load this text</button>
+          </div>
+          <div class="panel glass">
+            <div class="panel-head"><h3>AI Actions</h3></div>
+            <button class="tool-btn" onclick="runWorkspaceAction('Summary')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h16"/></svg>Generate Summary</button>
+            <button class="tool-btn" onclick="runWorkspaceAction('Translate (Spanish)')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translate → Spanish</button>
+            <button class="tool-btn" onclick="runWorkspaceAction('Translate (French)')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg>Translate → French</button>
+            <button class="tool-btn" onclick="runWorkspaceAction('Video Script')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>Generate Video Script</button>
+            <button class="tool-btn" onclick="runWorkspaceAction('Mind Map')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v6M12 13l-6 4M12 13l6 4"/></svg>Generate Mind Map</button>
+            <button class="tool-btn" onclick="runWorkspaceAction('Quiz')"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 9a3 3 0 116 0c0 2-3 2-3 5"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Generate Quiz</button>
+          </div>
+        </div>
+        <div class="panel glass workspace-canvas">
+          <div class="doc-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M6 2h9l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z"/></svg><span id="doc-title-text">No document loaded</span></div>
+          <div class="output-box" id="workspace-output">Paste some text or upload a file, then select an AI action to see real results generated from it.</div>
+        </div>
+        <div class="panel glass chat-panel">
+          <div class="panel-head"><h3>Chat with AI Mentor</h3></div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-bubble ai">Hey! Ask me anything about your notes, courses, or career path.</div>
+          </div>
+          <form class="chat-input-row" id="chat-form">
+            <input id="chat-input" placeholder="Ask your AI mentor..." autocomplete="off" />
+            <button class="btn btn-primary btn-icon" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/workspace.js"></script>
+<script>
+  requireAuth();
+  initTheme();
+  mountLayout('ai-workspace');
+  wireChat('chat-input', 'chat-form', 'chat-messages');
+
+  setWorkspaceText(
+    'Entropy always increases in an isolated system, which explains why heat flows from hot objects to cold objects rather than the reverse. This chapter connects that idea to engine efficiency limits and introduces the Carnot cycle as the theoretical maximum efficiency any heat engine can achieve when operating between two fixed temperatures. Real engines always fall short of the Carnot limit because of friction, heat loss, and irreversible processes. Understanding this ceiling helps engineers set realistic efficiency targets when designing new power systems.',
+    'Thermodynamics_Ch4.txt'
+  );
+
+  const uploadZone = document.getElementById('upload-zone');
+  const fileInput = document.getElementById('file-input');
+  uploadZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => { if(e.target.files[0]) handleFileUpload(e.target.files[0]); });
+  ['dragover','dragenter'].forEach(evt => uploadZone.addEventListener(evt, (e) => { e.preventDefault(); uploadZone.classList.add('dragover'); }));
+  ['dragleave','drop'].forEach(evt => uploadZone.addEventListener(evt, (e) => { e.preventDefault(); uploadZone.classList.remove('dragover'); }));
+  uploadZone.addEventListener('drop', (e) => { if(e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]); });
+
+  document.getElementById('load-paste-btn').addEventListener('click', () => {
+    const text = document.getElementById('paste-text').value.trim();
+    if(!text){ showToast('Paste some text first.', 'error'); return; }
+    setWorkspaceText(text, 'Pasted notes');
+    showToast('Text loaded into the workspace.');
+  });
+</script>
+</body>
+</html>

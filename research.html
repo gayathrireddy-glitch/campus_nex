@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research Hub — Campus Nexus AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<div class="app-layout">
+  <aside class="sidebar glass" id="sidebar-mount"></aside>
+  <div class="main-col">
+    <div class="topbar glass" id="topbar-mount"></div>
+
+    <div class="app-view">
+      <div class="view-head"><div><h2>Research Hub</h2><p>Discover papers, summarize research, and find your next collaborator.</p></div><button class="btn btn-primary btn-sm" id="new-group-btn">+ New Research Group</button></div>
+      <div class="grid grid-2" style="grid-template-columns:1.3fr 1fr; margin-bottom:24px;">
+        <div class="panel glass">
+          <div class="panel-head"><h3>Recommended papers</h3><a>Browse all</a></div>
+          <div id="research-papers"></div>
+        </div>
+        <div class="panel glass kg-wrap">
+          <svg viewBox="0 0 260 220" width="100%" height="220">
+            <g stroke="var(--panel-border)" stroke-width="1.4">
+              <line x1="130" y1="40" x2="60" y2="110"/><line x1="130" y1="40" x2="200" y2="110"/>
+              <line x1="60" y1="110" x2="30" y2="180"/><line x1="60" y1="110" x2="100" y2="180"/>
+              <line x1="200" y1="110" x2="160" y2="180"/><line x1="200" y1="110" x2="230" y2="180"/>
+              <line x1="130" y1="40" x2="130" y2="110"/>
+            </g>
+            <circle cx="130" cy="40" r="14" fill="var(--purple)"/>
+            <circle cx="60" cy="110" r="11" fill="var(--blue)"/>
+            <circle cx="200" cy="110" r="11" fill="var(--cyan)"/>
+            <circle cx="130" cy="110" r="9" fill="var(--blue)"/>
+            <circle cx="30" cy="180" r="8" fill="var(--panel-strong)" stroke="var(--panel-border)"/>
+            <circle cx="100" cy="180" r="8" fill="var(--panel-strong)" stroke="var(--panel-border)"/>
+            <circle cx="160" cy="180" r="8" fill="var(--panel-strong)" stroke="var(--panel-border)"/>
+            <circle cx="230" cy="180" r="8" fill="var(--panel-strong)" stroke="var(--panel-border)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="panel glass">
+        <div class="panel-head"><h3>Active research groups</h3></div>
+        <div class="grid grid-3" id="research-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/pages.js"></script>
+<script>
+  requireAuth();
+  initTheme();
+  mountLayout('research');
+  renderResearchPage();
+
+  document.getElementById('new-group-btn').addEventListener('click', () => {
+    const name = prompt('Research group name:');
+    if(name) showToast('"' + name + '" group created!');
+  });
+</script>
+</body>
+</html>
